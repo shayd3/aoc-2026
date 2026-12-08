@@ -31,7 +31,7 @@ EXAMPLES = [
 76
 """,
         part1=186276,
-        part2=None,
+        part2=193050,
     ),
 ]
 
@@ -51,7 +51,8 @@ def part1(data: str):
 
 def part2(data: str):
     rows = ints(data)
-    return None
+    id_count = Counter(rows)
+    return math.prod(key for key, _ in id_count.most_common()[:-4:-1])
 
 
 if __name__ == "__main__":
