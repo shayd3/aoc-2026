@@ -30,13 +30,13 @@ EXAMPLES = [
 43
 76
 """,
-        part1=None,
+        part1=186276,
         part2=None,
     ),
 ]
 
 # Your accepted answers; once filled in, `aoc` and pytest flag regressions.
-ANSWERS = {1: None, 2: None}
+ANSWERS = {1: 164978112, 2: None}
 
 
 def parse(data: str):
@@ -44,14 +44,13 @@ def parse(data: str):
 
 
 def part1(data: str):
-    rows = parse(data)
-    print(rows)
-    return None
+    rows = ints(data)
+    id_count = Counter(rows)
+    return math.prod(key for key, _ in id_count.most_common(3))
 
 
 def part2(data: str):
-    rows = parse(data)
-    print(rows)
+    rows = ints(data)
     return None
 
 
