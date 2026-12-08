@@ -1,0 +1,51 @@
+{
+  // ⇧⌘B runs the day file you have open. Others: ⌘⇧P → "Tasks: Run Task".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "aoc: run current day",
+      "type": "shell",
+      "command": "uv run aoc '${file}'",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "clear": true, "focus": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "aoc: current day, examples only",
+      "type": "shell",
+      "command": "uv run aoc '${file}' -e",
+      "presentation": { "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "aoc: current day, real input only",
+      "type": "shell",
+      "command": "uv run aoc '${file}' -i",
+      "presentation": { "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "aoc: new day",
+      "type": "shell",
+      "command": "uv run aoc new ${input:day}",
+      "presentation": { "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "aoc: test all",
+      "type": "shell",
+      "command": "uv run pytest",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "clear": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number (blank = today)",
+      "default": ""
+    }
+  ]
+}

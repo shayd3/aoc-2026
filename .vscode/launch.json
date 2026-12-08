@@ -1,0 +1,54 @@
+{
+  // F5 with a days/dayNN.py file open. Breakpoints work in your day file.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AoC: current day",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoc",
+      "args": ["${file}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "AoC: current day (examples only)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoc",
+      "args": ["${file}", "-e"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "AoC: current day (real input only)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoc",
+      "args": ["${file}", "-i"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "AoC: current day (ask for flags)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoc",
+      "args": "${file} ${input:aocFlags}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "aocFlags",
+      "type": "promptString",
+      "description": "aoc flags, e.g.  -e   -p 2 -i   -f inputs/test.txt",
+      "default": "-e"
+    }
+  ]
+}

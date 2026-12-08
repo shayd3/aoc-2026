@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Advent of Code: inputs are personal and shouldn't be shared; session cookie is a secret
+inputs/
+.aoc-session
+.pytest_cache/
+.ruff_cache/
+.env
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
