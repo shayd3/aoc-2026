@@ -14,7 +14,7 @@ EXAMPLES = [
 
 # Your accepted answers; once filled in, `aoc` and pytest flag regressions.
 ANSWERS = {1: 3880, 2: None}
-
+WAYPOINTS = "roygbv"
 
 def parse(data: str):
 
@@ -23,17 +23,16 @@ def parse(data: str):
 
 def part1(data: str):
     program = parse(data)
-    waypoints = "roygbv"
 
     current_position = 0
     total_distance = 0
     for color in program:
-        distance = (waypoints.index(color) - current_position) % len(waypoints)
+        distance = (WAYPOINTS.index(color) - current_position) % len(WAYPOINTS)
         # accounts for double color (i.e. o<bb>vb or vvvvvv)
         if distance == 0:
-            distance = len(waypoints)
+            distance = len(WAYPOINTS)
         total_distance += distance
-        current_position = waypoints.index(color)
+        current_position = WAYPOINTS.index(color)
     return total_distance
 
 
